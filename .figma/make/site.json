@@ -1,0 +1,10 @@
+{
+  "description": "Effortlessly manage and showcase your GitHub repositories with this web application, designed for developers to enhance their portfolios and collaboration.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
