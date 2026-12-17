@@ -1,8 +1,9 @@
 {
-  "description": "Effortlessly manage and showcase your GitHub repositories with this web application, designed for developers to enhance their portfolios and collaboration.",
-  "robots": {
-    "index": false
-  },
+  "title": "Shreyank Parmar | Computer Science & Design Portfolio",
+  "description": "Explore Shreyank Parmar’s software projects, from sign recognition to automated API testing, with walkthroughs, source code and a résumé. SVIT Vasad, class of 2027.",
+  "icons": { "icon": "/favicon.svg" },
+  "openGraph": { "image": "https://shreyank-parmar.vercel.app/social.jpg" },
+  "robots": { "index": true },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
