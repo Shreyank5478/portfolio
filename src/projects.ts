@@ -6,7 +6,7 @@ const campus = github + '/Smart-Campus-Service-Management';
 export const projects = [
   {
     id: 'isl', title: 'ISL Connect', role: 'Team · Frontend lead',
-    pitch: 'Learn Indian Sign Language through video lessons and webcam feedback. I built Challenge Mode, streaks and achievements.',
+    pitch: 'An ML model recognises signs through a webcam so learners can practise Indian Sign Language. I built Challenge Mode, streaks and achievements.',
     decision: 'A learner needs to see the reference sign and their own hand at the same time. The practice screen puts the reference chart beside the camera and shows when the prediction is stable.',
     tags: ['React', 'TypeScript', 'Python', 'Flask', 'Firebase', 'MediaPipe', 'scikit-learn'],
     steps: [
@@ -18,8 +18,8 @@ export const projects = [
     repo: isl, live: 'https://sign-language-learner-de.web.app/', access: 'Practice requires sign-in and camera access.',
   },
   {
-    id: 'snippetvault', title: 'Developer Snippet Vault', role: 'Personal · Backend',
-    pitch: 'Save code from a browser or terminal. I built a Flask API with private snippets, hashed API keys and 22 test functions across the app and CLI.',
+    id: 'snippetvault', title: 'Developer Snippet Vault', role: 'Personal · API & testing',
+    pitch: 'Save code from a browser or terminal. I built a Flask API with private snippets, hashed API keys and 22 automated tests for the app and CLI.',
     decision: 'The first version lost snippets on restart. I replaced in-memory storage with SQLite locally and PostgreSQL on Neon for deployment. Alembic manages schema changes.',
     tags: ['Python', 'Flask', 'PostgreSQL', 'SQLite', 'pytest', 'Docker', 'Alembic'],
     steps: [
@@ -31,7 +31,7 @@ export const projects = [
     repo: vault, live: 'https://developer-snippet-vault.onrender.com/app', access: 'The demo may take a minute to start. It uses an API key.',
   },
   {
-    id: 'campusserve', title: 'Smart Campus', role: 'Personal · Full stack',
+    id: 'campusserve', title: 'Smart Campus', role: 'Personal · Web application',
     pitch: 'Track a campus repair from report to resolution. I built separate views for students, technicians and admins with live status updates.',
     decision: 'New requests briefly appeared twice. React added the ticket manually and the Firestore listener added it again. I removed the manual update so one listener controls the list.',
     tags: ['React', 'TypeScript', 'Firebase', 'Firestore'],

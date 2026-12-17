@@ -174,14 +174,14 @@ function Hero({ mode }: { mode: Mode }) {
       <div className="hero-main">
         <div className="hero-text">
           <div className="hero-meta">
-            <span className="avail"><i />Open to internships</span>
+            <span className="avail"><i />Open to opportunities</span>
             <span>SVIT Vasad · Class of 2027 · 9.19 CGPA</span>
           </div>
           <h1 className="name"><span className="name-a">Shreyank</span>{' '}<span className="name-b">Parmar</span></h1>
-          <p className="role">{design ? 'Interface & visual design' : 'Full-Stack Developer'}</p>
+          <p className="role">{design ? 'Interface & visual design' : 'Computer Science & Design Student'}</p>
           <p className="lede">{design
             ? 'I design interfaces in Figma and build them in React. My work ranges from webcam practice screens to editorial layouts.'
-            : 'I build React apps and Python APIs. I led the frontend for ISL Connect, where learners practise Indian Sign Language with a webcam.'}</p>
+            : 'I built practice challenges for an Indian Sign Language app. In a separate Python project, I wrote 22 automated tests, including checks for access to private code snippets.'}</p>
           <div className="hero-cta">
             <a className="btn btn-solid" href={design ? '#design' : '#work'}>{design ? 'View designs' : 'View projects'} ↓</a>
             <Ext href="https://github.com/Shreyank5478">GitHub</Ext>
@@ -308,6 +308,7 @@ function Skills({ num, mode }: { num: string; mode: Mode }) {
       <SecHead num={num} label="Skills" mode={mode} title={<>Skills <em>in use</em></>} />
       <div className="skills-stage">
         <SkillsMatrix data={data} mode={mode} />
+        {mode === 'code' && <p className="mt-6 leading-relaxed"><strong>CS fundamentals</strong> · Data structures, object-oriented programming, databases, operating systems and computer networks</p>}
       </div>
     </section>
   );
@@ -439,7 +440,7 @@ function Contact({ num, mode }: { num: string; mode: Mode }) {
     <section id="contact" className="section contact" aria-label="Contact">
       <SecHead num={num} label="Contact" mode={mode} title={<>Let's talk.</>} />
       <p className="contact-p">
-        I’m looking for software development internships and full-time roles starting in 2027. Email me about your team and what you’re building.
+        I’m open to internships and 2027 graduate roles. I’m especially interested in software development, machine learning, automation and software testing.
       </p>
       <a className="contact-mail" href="mailto:shreyank6341@gmail.com">
         shreyank6341<span>@gmail.com</span><b aria-hidden="true">→</b>

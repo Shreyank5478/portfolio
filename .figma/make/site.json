@@ -1,6 +1,6 @@
 {
-  "title": "Shreyank Parmar | Full-Stack Developer",
-  "description": "Explore Shreyank Parmar’s React, TypeScript and Python projects, with walkthroughs, source code and a résumé. SVIT Vasad, class of 2027.",
+  "title": "Shreyank Parmar | Computer Science & Design Portfolio",
+  "description": "Explore Shreyank Parmar’s software projects, from sign recognition to automated API testing, with walkthroughs, source code and a résumé. SVIT Vasad, class of 2027.",
   "icons": { "icon": "/favicon.svg" },
   "openGraph": { "image": "https://shreyank-parmar.vercel.app/social.jpg" },
   "robots": { "index": true },
