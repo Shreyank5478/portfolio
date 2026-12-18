@@ -5,20 +5,20 @@ const campus = github + '/Smart-Campus-Service-Management';
 
 export const projects = [
   {
-    id: 'isl', title: 'ISL Connect', role: 'Team · Frontend lead',
-    pitch: 'An ML model recognises signs through a webcam so learners can practise Indian Sign Language. I built Challenge Mode, streaks and achievements.',
+    id: 'isl', title: 'ISL Connect', role: 'Team · ML, API & UI',
+    pitch: 'I did most of the development on our team’s Indian Sign Language app, from training the model and building the Flask API to creating Challenge Mode.',
     decision: 'A learner needs to see the reference sign and their own hand at the same time. The practice screen puts the reference chart beside the camera and shows when the prediction is stable.',
-    tags: ['React', 'TypeScript', 'Python', 'Flask', 'Firebase', 'MediaPipe', 'scikit-learn'],
+    tags: ['Python', 'MediaPipe', 'scikit-learn', 'Flask', 'React', 'TypeScript', 'Firebase'],
     steps: [
       ['Learn', 'Watch a lesson', 'A learner chooses a number and jumps to its timestamp in the lesson video. The reference chart stays in view.'],
       ['Practise', 'Try the sign', 'The webcam captures a hand shape. The team’s recognition system uses MediaPipe landmarks to predict the sign. The interface shows the prediction and its confidence.'],
       ['Progress', 'Follow the next challenge', 'Challenge Mode gives the learner a target sign. The achievements view brings together XP, badges and practice streaks.'],
     ],
-    evidence: 'My frontend commit', proof: isl + '/commit/316ff39352c391a0a55fea12db80b74dc10d844d',
+    evidence: 'Practice screen changes', proof: isl + '/commit/316ff39352c391a0a55fea12db80b74dc10d844d',
     repo: isl, live: 'https://sign-language-learner-de.web.app/', access: 'Practice requires sign-in and camera access.',
   },
   {
-    id: 'snippetvault', title: 'Developer Snippet Vault', role: 'Personal · API & testing',
+    id: 'snippetvault', title: 'Developer Snippet Vault', role: 'Solo · API & testing',
     pitch: 'Save code from a browser or terminal. I built a Flask API with private snippets, hashed API keys and 22 automated tests for the app and CLI.',
     decision: 'The first version lost snippets on restart. I replaced in-memory storage with SQLite locally and PostgreSQL on Neon for deployment. Alembic manages schema changes.',
     tags: ['Python', 'Flask', 'PostgreSQL', 'SQLite', 'pytest', 'Docker', 'Alembic'],
@@ -31,7 +31,7 @@ export const projects = [
     repo: vault, live: 'https://developer-snippet-vault.onrender.com/app', access: 'The demo may take a minute to start. It uses an API key.',
   },
   {
-    id: 'campusserve', title: 'Smart Campus', role: 'Personal · Web application',
+    id: 'campusserve', title: 'Smart Campus', role: 'Solo · Web application',
     pitch: 'Track a campus repair from report to resolution. I built separate views for students, technicians and admins with live status updates.',
     decision: 'New requests briefly appeared twice. React added the ticket manually and the Firestore listener added it again. I removed the manual update so one listener controls the list.',
     tags: ['React', 'TypeScript', 'Firebase', 'Firestore'],
