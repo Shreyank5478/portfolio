@@ -1,5 +1,7 @@
 # Shreyank Parmar · Portfolio
 
+`React` `TypeScript` `Tailwind CSS` `Vite`
+
 [Portfolio](https://shreyank-parmar.vercel.app/) · [Design work](https://shreyank-parmar.vercel.app/#design)
 
 React, TypeScript, Tailwind CSS and Vite. The Code view highlights ISL Connect, Developer Snippet Vault and Smart Campus. Each walkthrough illustrates a workflow locally so visitors can explore without an account. Links to the repositories and hosted apps are separate.
