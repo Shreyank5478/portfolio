@@ -181,7 +181,7 @@ function Hero({ mode }: { mode: Mode }) {
           <p className="role">{design ? 'Interface & visual design' : 'Computer Science & Design Student'}</p>
           <p className="lede">{design
             ? 'I design interfaces in Figma and build them in React. My work ranges from webcam practice screens to editorial layouts.'
-            : 'I built practice challenges for an Indian Sign Language app. In a separate Python project, I wrote 22 automated tests, including checks for access to private code snippets.'}</p>
+            : 'I trained a model to recognise Indian Sign Language signs and built the Flask API behind our practice app. I also wrote 22 tests for my own Python snippet manager.'}</p>
           <div className="hero-cta">
             <a className="btn btn-solid" href={design ? '#design' : '#work'}>{design ? 'View designs' : 'View projects'} ↓</a>
             <Ext href="https://github.com/Shreyank5478">GitHub</Ext>
