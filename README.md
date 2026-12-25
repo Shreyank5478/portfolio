@@ -1,20 +1,17 @@
-# Shreyank Parmar · Portfolio
+# Shreyank Parmar
 
-`React` `TypeScript` `Tailwind CSS` `Vite`
+[Visit my portfolio](https://shreyank-parmar.vercel.app/)
 
-[Portfolio](https://shreyank-parmar.vercel.app/) · [Design work](https://shreyank-parmar.vercel.app/#design)
+I’m a Computer Science and Design student at SVIT Vasad, graduating in 2027. My portfolio includes three projects and the engineering decisions behind them.
 
-React, TypeScript, Tailwind CSS and Vite. The Code view highlights ISL Connect, Developer Snippet Vault and Smart Campus. Each walkthrough illustrates a workflow locally so visitors can explore without an account. Links to the repositories and hosted apps are separate.
+- **ISL Connect** — how I worked on steadier sign predictions for webcam practice in a team project.
+- **Developer Snippet Vault** — how I tested that one user can’t access another user’s code snippets.
+- **Smart Campus** — how I traced a duplicate ticket to two updates to the same list.
 
-## Local development
+Each walkthrough includes a screenshot, a link to the relevant code or test and a live demo. You can read the walkthroughs without signing in.
 
-Run `pnpm install --frozen-lockfile` and `pnpm dev`. Before publishing, run `pnpm typecheck` and `pnpm build`. Use `pnpm preview` to inspect the production build in `dist/`.
+## Development
 
-## Content
+The site uses React, TypeScript and Vite. Run `pnpm install` and `pnpm dev` to start it locally. Use `pnpm build` to generate the static site in `dist`.
 
-- Edit featured projects and walkthroughs in `src/projects.ts`. The dialog and card layout live in `src/ProjectCard.tsx`.
-- Update the introduction, design work and contact links in `src/App.tsx`.
-- Keep compressed screenshots in `public/previews/` and the public résumé in `public/Shreyank_Parmar_Resume.pdf`.
-- Check the sharing image in `public/social.jpg` when changing the introduction. Review metadata in `index.html` and `.figma/make/site.json`.
-
-Check both views on mobile and desktop. Open each walkthrough with the keyboard, step through it, press Escape and verify focus returns to its button.
+Project content lives in `src/projects.ts`, illustrations in `src/Artwork.tsx` and screenshots in `public/previews`. The public résumé is a separate copy prepared for the website.

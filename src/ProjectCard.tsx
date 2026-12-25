@@ -1,59 +1,102 @@
-import { useRef, useState } from 'react';
-import type { Project } from './projects';
+import { useRef, useState } from "react"
+import type { Project } from "./projects"
+import Artwork from "./Artwork"
+import { Icon, Out } from "./Icons"
 
-export default function ProjectCard({ project: p, number }: { project: Project; number: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [step, setStep] = useState(0);
-  const [, heading, description] = p.steps[step];
-  const links = (
-    <div className="project-links flex flex-wrap items-center gap-x-5 gap-y-2">
-      <a href={p.repo} aria-label={p.title + ' on GitHub'} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href={p.live} aria-label={'Open ' + p.title + ' live'} title={p.access} target="_blank" rel="noopener noreferrer">Live app ↗</a>
-    </div>
-  );
-
-  function open() {
-    setStep(0);
-    dialog.current?.showModal();
+export default function ProjectCard({ project: p }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [step, setStep] = useState(0)
+  const [, heading, description] = p.steps[step]
+  const open = () => {
+    setStep(0)
+    dialog.current?.showModal()
+    dialog.current?.scrollTo(0, 0)
   }
-
+  const links = (
+    <>
+      <Out href={p.repo}>GitHub</Out>
+      <Out href={p.live}>Live app</Out>
+    </>
+  )
   return (
-    <article className="project flex flex-col min-w-0" id={p.id}>
-      <button type="button" className="preview" onClick={open} aria-label={'Preview ' + p.title} aria-haspopup="dialog">
-        <img src={'/previews/' + p.id + '.webp'} alt="" loading="lazy" />
+    <article id={p.id}>
+      <button
+        className="cover"
+        onClick={open}
+        aria-label={"Explore " + p.title}
+        aria-haspopup="dialog"
+      >
+        <Artwork id={p.id} />
+        <span>
+          <Icon name="out" />
+        </span>
       </button>
-      <div className="project-copy flex flex-col grow">
-        <span className="project-meta">{number} / {p.role}</span>
+      <div className="details">
+        <small>{p.role}</small>
         <h3>{p.title}</h3>
         <p>{p.pitch}</p>
-        <div className="tags mt-auto">{p.tags.slice(0,3).map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
-        <div className="project-actions flex flex-wrap items-center justify-between gap-3">
-          <button type="button" onClick={open} aria-label={'Walkthrough of ' + p.title} aria-haspopup="dialog">Walkthrough →</button>
+        <div className="stack">{p.tags.slice(0, 3).join("  ·  ")}</div>
+        <div className="project-actions">
+          <button onClick={open} aria-haspopup="dialog">
+            Inside project <Icon name="right" />
+          </button>
           {links}
         </div>
       </div>
-      <dialog ref={dialog} className="walk" aria-labelledby={p.id + '-heading'}>
-        <div className="flex items-center justify-between gap-4">
-          <span className="project-meta">{p.role}</span>
-          <button className="close-walk" onClick={() => dialog.current?.close()} aria-label="Close walkthrough">×</button>
+      <dialog
+        ref={dialog}
+        aria-labelledby={p.id + "-title"}
+        onClick={(e) => {
+          if (e.target === dialog.current) dialog.current.close()
+        }}
+      >
+        <div className="inside">
+          <div className="between">
+            <h3 id={p.id + "-title"}>{p.title}</h3>
+            <button
+              className="close"
+              aria-label="Close project"
+              onClick={() => dialog.current?.close()}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          <div className="stack">{p.tags.join("  ·  ")}</div>
+          <img
+            className="screen"
+            loading="lazy"
+            src={"/previews/" + p.id + ".webp"}
+            alt={p.title + " application screenshot"}
+          />
+          <h4>How it works</h4>
+          <div className="steps" role="group" aria-label="Example walkthrough">
+            {p.steps.map(([name], i) => (
+              <button
+                key={name}
+                aria-pressed={step === i}
+                onClick={() => setStep(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <div aria-live="polite" aria-atomic="true" className="step">
+            <strong>{heading}</strong>
+            <p>{description}</p>
+          </div>
+          <h4>
+            {p.id === "isl"
+              ? "Keeping the prediction steady"
+              : p.id === "snippetvault"
+                ? "Making snippets survive a restart"
+                : "Why tickets appeared twice"}
+          </h4>
+          <p>{p.decision}</p>
+          <Out href={p.proof}>{p.evidence}</Out>
+          <div className="project-actions">{links}</div>
+          <p className="note">{p.access}</p>
         </div>
-        <h3 id={p.id + '-heading'}>{p.title}</h3>
-        <p>{p.pitch}</p>
-        <div className="steps flex flex-wrap gap-2" role="group" aria-label="Example workflow">
-          {p.steps.map(([label], i) => (
-            <button key={label} aria-pressed={i === step} onClick={() => setStep(i)}>{i + 1}. {label}</button>
-          ))}
-        </div>
-        <div className="step-copy" aria-live="polite" aria-atomic="true">
-          <h4>{heading}</h4><p>{description}</p>
-        </div>
-        <h4>Engineering decision</h4>
-        <p>{p.decision}</p>
-        <a className="link" href={p.proof} target="_blank" rel="noopener noreferrer">{p.evidence} ↗</a>
-        <div className="tags my-5">{p.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
-        {links}
-        <small>{p.access}</small>
       </dialog>
     </article>
-  );
+  )
 }
