@@ -49,7 +49,7 @@ export const projects = [
     title: "Developer Snippet Vault",
     role: "Solo project  /  Backend & QA",
     pitch:
-      "I built a tool to save code in a browser and retrieve it from the terminal. I wrote 22 automated tests, including one that checks a second user can’t delete someone else’s snippets.",
+      "I built a tool to save code in a browser and retrieve it from the terminal. The project has 25 automated tests, including one that checks a second user can’t delete someone else’s snippets.",
     decision:
       "The first version lost snippets on restart. I replaced in-memory storage with SQLite locally and PostgreSQL on Neon for deployment. Alembic manages schema changes.",
     tags: [
