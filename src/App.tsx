@@ -135,7 +135,7 @@ function Hero() {
       <div className="intro">
         <p className="available">
           <i />
-          Open to internships &amp; 2027 graduate roles
+          Open to on-site internships · 2027 graduate
         </p>
         <h1>
           Shreyank <em>Parmar</em>
@@ -330,8 +330,8 @@ function Contact() {
           Get in <em>touch</em>
         </h2>
         <p>
-          I’m looking for software development and QA roles, especially in
-          Vadodara. I’m also open to Ahmedabad, Gandhinagar and Surat.
+          I’m looking for an on-site internship in software development or QA for at least three months.
+          Vadodara is my first choice. I’m also open to Ahmedabad, Gandhinagar and Surat.
         </p>
         <div className="mailrow">
           <a ref={address} href={"mailto:" + email}>
