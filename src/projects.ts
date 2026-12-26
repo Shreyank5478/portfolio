@@ -6,6 +6,7 @@ const campus = github + "/Smart-Campus-Service-Management"
 export const projects = [
   {
     id: "isl",
+    slug: "isl-connect",
     title: "ISL Connect",
     role: "Team project  /  Machine learning",
     pitch:
@@ -46,6 +47,7 @@ export const projects = [
   },
   {
     id: "snippetvault",
+    slug: "developer-snippet-vault",
     title: "Developer Snippet Vault",
     role: "Solo project  /  Backend & QA",
     pitch:
@@ -86,6 +88,7 @@ export const projects = [
   },
   {
     id: "campusserve",
+    slug: "smart-campus",
     title: "Smart Campus",
     role: "Solo project  /  Full stack",
     pitch:

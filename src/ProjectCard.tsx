@@ -33,7 +33,7 @@ export default function ProjectCard({ project: p }: { project: Project }) {
       </button>
       <div className="details">
         <small>{p.role}</small>
-        <h3>{p.title}</h3>
+        <h3><a className="case-link" href={`/projects/${p.slug}`}>{p.title}</a></h3>
         <p>{p.pitch}</p>
         <div className="stack">{p.tags.slice(0, 3).join("  ·  ")}</div>
         <div className="project-actions">

@@ -143,8 +143,7 @@ function Hero() {
         </h1>
         <p className="lead">
           I’m a final-year Computer Science &amp; Design student at SVIT Vasad.
-          I build and test software, from a sign language practice app to a tool
-          that saves code snippets right from the terminal.
+          I build React apps and Python APIs, and test how they handle real-world problems like duplicate tickets and account access.
         </p>
         <div className="actions">
           <a className="primary" href="#work">
@@ -385,6 +384,10 @@ export default function App() {
               <ProjectCard key={project.id} project={project} />
             ))}
           </div>
+          <p className="network-project">
+            <a className="case-link" href="/projects/linkwatch">LinkWatch</a>
+            {" · "}A Python tool that measures DNS and HTTPS response times and flags connection failures.
+          </p>
         </section>
         <About />
         <Design />

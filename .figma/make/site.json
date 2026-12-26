@@ -1,6 +1,6 @@
 {
-  "title": "Shreyank Parmar | Software Development & QA",
-  "description": "Explore Shreyank Parmar’s software projects, from sign recognition to automated API testing, with walkthroughs, source code and a résumé. SVIT Vasad, class of 2027.",
+  "title": "Shreyank Parmar | Software Development & QA Portfolio",
+  "description": "Shreyank Parmar, a Computer Science and Design student at SVIT Vasad in Gujarat, shares projects in Python, React, API testing and network monitoring.",
   "icons": { "icon": "/favicon.svg" },
   "openGraph": { "image": "https://shreyank-parmar.vercel.app/social.jpg" },
   "robots": { "index": true },
