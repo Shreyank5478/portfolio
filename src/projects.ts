@@ -8,9 +8,10 @@ export const projects = [
     id: "isl",
     slug: "isl-connect",
     title: "ISL Connect",
-    role: "Team project  /  Machine learning",
+    role: "Machine learning",
+    problem: "Keeping the prediction steady",
     pitch:
-      "I trained the model to recognise letters and numbers, built the Flask API and added a challenge mode so learners can practise Indian Sign Language with a webcam.",
+      "Practise Indian Sign Language letters and numbers with a webcam. I worked on our team’s recognition model, Flask API and challenge mode.",
     decision:
       "The prediction could change while someone held a sign. I used the top two scores to flag uncertain results and smoothed predictions across frames. The reference chart sits beside the camera so learners can adjust their hand without switching screens.",
     tags: [
@@ -49,14 +50,16 @@ export const projects = [
     id: "snippetvault",
     slug: "developer-snippet-vault",
     title: "Developer Snippet Vault",
-    role: "Solo project  /  Backend & QA",
+    role: "Backend & testing",
+    problem: "Keeping snippets after a restart",
     pitch:
-      "I built a tool to save code in a browser and retrieve it from the terminal. The project has 25 automated tests, including one that checks a second user can’t delete someone else’s snippets.",
+      "Save code in the browser and retrieve it from the terminal. The app has 25 API and CLI tests plus six Playwright browser tests.",
     decision:
       "The first version lost snippets on restart. I replaced in-memory storage with SQLite locally and PostgreSQL on Neon for deployment. Alembic manages schema changes.",
     tags: [
       "Python",
       "Flask",
+      "Playwright",
       "PostgreSQL",
       "SQLite",
       "pytest",
@@ -77,10 +80,11 @@ export const projects = [
       [
         "Verify",
         "Check access from a second account",
-        "In my isolation test, a second user sees an empty list. Trying to delete the first user’s snippet returns HTTP 404. The test checks both responses.",
+        "In my isolation test, a second user sees an empty list. An attempt to delete the first user’s snippet returns HTTP 404. This is one of 25 API and CLI tests. Six more Playwright tests cover browser behaviour.",
       ],
     ],
-    evidence: "User isolation test",
+    evidence: "Account isolation test",
+    qa: vault + "/tree/main/qa",
     proof: vault + "/blob/main/tests/test_app.py#L137-L155",
     repo: vault,
     live: "https://developer-snippet-vault.onrender.com/app",
@@ -90,9 +94,10 @@ export const projects = [
     id: "campusserve",
     slug: "smart-campus",
     title: "Smart Campus",
-    role: "Solo project  /  Full stack",
+    role: "Web development",
+    problem: "Why tickets appeared twice",
     pitch:
-      "I built a repair portal for students, admins and technicians. I fixed a bug that showed each new request twice by tracing how React and Firestore updated the same list.",
+      "Report a campus repair and track it from assignment to resolution. I built separate views for students, administrators and technicians.",
     decision:
       "New requests briefly appeared twice. React added the ticket manually and the Firestore listener added it again. I removed the manual update so one listener controls the list.",
     tags: ["React", "TypeScript", "Firebase", "Firestore"],
@@ -118,6 +123,40 @@ export const projects = [
     repo: campus,
     live: "https://campus-fdb87.web.app/",
     access: "The dashboards require sign-in.",
+  },
+  {
+    id: "linkwatch",
+    slug: "linkwatch",
+    title: "LinkWatch",
+    role: "Networking",
+    pitch:
+      "Find out where a connection failed. I built a local Python dashboard that records DNS and HTTPS timings and exports the last 120 checks.",
+    tags: ["Python", "DNS", "HTTPS", "unittest"],
+    problem: "When a page won’t open",
+    decision:
+      "A failed DNS lookup stops a check before the request starts. An HTTP 503 means a server responded. I kept the two timings separate so I could tell these failures apart. A slow response from one site alone can’t tell me how fast the whole network is.",
+    steps: [
+      [
+        "Success",
+        "A successful check",
+        "The resolver returned an address in 8 ms. The HTTPS request took 112 ms to reach the response headers, including connection setup.",
+      ],
+      [
+        "DNS error",
+        "No address returned",
+        "The name lookup failed, so no HTTPS request was sent. The chart shows a marker instead of inventing a response time.",
+      ],
+      [
+        "HTTP 503",
+        "Server unavailable",
+        "DNS worked in 12 ms. The server responded after 301 ms with HTTP 503. The dashboard excludes failed requests from the median.",
+      ],
+    ],
+    repo: github + "/LinkWatch",
+    live: github + "/LinkWatch/blob/main/docs/demo.gif",
+    proof: github + "/LinkWatch/blob/main/test_live.py",
+    evidence: "Dashboard tests",
+    access: "The demo uses simulated data. Live checks run on your computer.",
   },
 ]
 

@@ -104,16 +104,16 @@ function Terminal() {
       <path d="M0 29H260" stroke="#505059" />
       <g fontFamily="JetBrains Mono, monospace" fontSize="12.7" fill="#fff9ec">
         <text x="15" y="56">
-          <tspan fill="#faae71">$ </tspan>snip list
+          <tspan fill="#faae71">$ </tspan>python cli.py list
         </text>
         <text x="15" y="79" fill="#c3c1db">
           git status
         </text>
         <text x="15" y="110">
-          <tspan fill="#faae71">$ </tspan>pytest --collect-only
+          <tspan fill="#faae71">$ </tspan>python -m pytest …
         </text>
         <text x="15" y="134" fill="#90e9aa">
-          22 tests
+          31 passed
         </text>
       </g>
       <circle
@@ -208,10 +208,52 @@ function Campus() {
   )
 }
 
+function Network() {
+  return (
+    <g transform="translate(200 131)" stroke="#133b37" strokeWidth="1.7">
+      <circle r="106" fill="#cdffe3" />
+      <g fill="none">
+        {[-72, -36, 0, 36, 72].map((y, i) => (
+          <path
+            key={i}
+            d={`M${-Math.sqrt(106 ** 2 - y ** 2)} ${y} Q0 ${y * 1.42} ${Math.sqrt(106 ** 2 - y ** 2)} ${y}`}
+          />
+        ))}
+        {[38, 74].map((x) => (
+          <ellipse key={x} rx={x} ry={106} />
+        ))}
+        <path d="M0-106V106" />
+        <ellipse
+          rx="177"
+          ry="48"
+          transform="rotate(-22)"
+          strokeDasharray="5 5"
+        />
+      </g>
+      <circle cx="-135" cy="18" r="9" fill="#ffb950" />
+      <circle cx="108" cy="-78" r="9" fill="#fff" />
+      <g transform="translate(-115 -31) rotate(-6)">
+        <rect width="231" height="83" x="5" y="6" rx="13" fill="#ffe791" />
+        <rect width="231" height="83" rx="13" fill="#12342f" />
+        <path
+          d="M14 48H40L52 30L64 51L75 40L89 44L103 13L118 69L132 41L144 46L159 27L169 48H218"
+          fill="none"
+          stroke="#7fffc3"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <circle cx="214" cy="48" r="6" fill="#ffe791" />
+      </g>
+    </g>
+  )
+}
+
 export default function Artwork({ id }: { id: string }) {
   return (
     <svg className={"art " + id} viewBox="0 0 400 260" aria-hidden="true">
-      {id === "isl" ? (
+      {id === "linkwatch" ? (
+        <Network />
+      ) : id === "isl" ? (
         <Hand />
       ) : id === "snippetvault" ? (
         <Terminal />

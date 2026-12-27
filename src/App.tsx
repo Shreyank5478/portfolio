@@ -9,8 +9,8 @@ const github = "https://github.com/Shreyank5478"
 const linkedin = "https://www.linkedin.com/in/shreyank7836/"
 const nav = [
   ["work", "Projects"],
-  ["about", "About"],
   ["design", "Design"],
+  ["about", "About"],
   ["contact", "Contact"],
 ]
 const studies = [
@@ -36,6 +36,20 @@ const studies = [
 
 function Header() {
   const [open, setOpen] = useState(false)
+  const [dark, setDark] = useState(false)
+  useEffect(() => {
+    setDark(document.documentElement.dataset.theme === "dark")
+  }, [])
+  const toggle = () => {
+    const theme = dark ? "light" : "dark"
+    document.documentElement.dataset.theme = theme
+    try {
+      localStorage.setItem("theme", theme)
+    } catch {
+      /* storage disabled */
+    }
+    setDark(!dark)
+  }
   const menu = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     const close = () => setOpen(false)
@@ -63,6 +77,14 @@ function Header() {
           <img src="/favicon.svg" alt="" width="31" height="31" />
           Shreyank Parmar
         </a>
+        <button
+          className="theme"
+          aria-label="Dark mode"
+          aria-pressed={dark}
+          onClick={toggle}
+        >
+          <Icon name={dark ? "sun" : "moon"} />
+        </button>
         <a
           className="resume"
           href={resume}
@@ -70,7 +92,7 @@ function Header() {
           rel="noopener"
           onClick={() => setOpen(false)}
         >
-          Resume <Icon name="out" />
+          Résumé <Icon name="out" />
         </a>
         <button
           className="menu"
@@ -97,34 +119,64 @@ function Header() {
 function Portrait() {
   return (
     <div className="portrait">
-      <div className="sun" />
-      <img
-        className="photo"
-        src="/shreyank-cutout.png"
-        alt="Shreyank Parmar"
-        width="433"
-        height="577"
-        fetchPriority="high"
-      />
-      <svg viewBox="0 0 480 420" aria-hidden="true">
-        <ellipse
-          cx="240"
-          cy="206"
-          rx="234"
-          ry="62"
-          transform="rotate(-23 240 206)"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          fill="none"
-        />
-        <circle cx="42" cy="312" r="5.5" />
-        <circle cx="450" cy="135" r="5" />
-        <path d="M84 62Q87 94 113 96Q87 99 84 130Q81 99 55 96Q81 94 84 62M393 264Q396 286 415 288Q396 291 393 314Q390 291 371 288Q390 286 393 264" />
+      <figure>
+        <div className="print">
+          <img
+            className="photo"
+            src="/shreyank-cutout.png"
+            alt="Shreyank Parmar"
+            width="433"
+            height="577"
+            fetchPriority="high"
+          />
+          <svg
+            className="rays"
+            viewBox="0 0 72 60"
+            aria-hidden="true"
+            fill="none"
+            stroke="white"
+            strokeWidth="4"
+            strokeLinecap="round"
+          >
+            <path d="M12 35L35 44M20 10L43 31M55 6L56 24" />
+          </svg>
+        </div>
+        <figcaption>
+          <Icon name="pin" />
+          Vadodara, Gujarat
+        </figcaption>
+      </figure>
+      <svg className="sticker" viewBox="0 0 98 98" aria-hidden="true">
+        <g
+          stroke="#16192a"
+          strokeWidth="3"
+          fill="#ffda53"
+          strokeLinecap="round"
+        >
+          <circle cx="49" cy="49" r="44" stroke="white" strokeWidth="9" />
+          <circle cx="49" cy="49" r="41" />
+          <path
+            d="M22 51C28 82 70 87 77 50M18 54L26 49M73 48L81 52"
+            fill="none"
+          />
+          <g fill="#16192a">
+            <ellipse cx="38" cy="35" rx="2.5" ry="9" />
+            <ellipse cx="60" cy="35" rx="2.5" ry="9" />
+          </g>
+        </g>
       </svg>
-      <div className="where">
-        <Icon name="pin" />
-        Vadodara, India
-      </div>
+      <svg
+        className="swoop"
+        viewBox="0 0 150 88"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2.6"
+        aria-hidden="true"
+      >
+        <path d="M4 71C47 82 91 41 68 34C46 27 43 71 90 58Q117 50 139 11M115 21Q130 16 140 8L141 32" />
+      </svg>
     </div>
   )
 }
@@ -135,15 +187,28 @@ function Hero() {
       <div className="intro">
         <p className="available">
           <i />
-          Open to on-site internships · 2027 graduate
+          Open to on-site internships
         </p>
         <h1>
-          Shreyank <em>Parmar</em>
-          <span>.</span>
+          Shreyank{" "}
+          <em>
+            Parmar
+            <svg viewBox="0 0 300 22" aria-hidden="true">
+              <path
+                d="M3 17Q108 -1 296 9Q123 4 54 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </em>
         </h1>
         <p className="lead">
-          I’m a final-year Computer Science &amp; Design student at SVIT Vasad.
-          I build React apps and Python APIs, and test how they handle real-world problems like duplicate tickets and account access.
+          I’m a final-year <strong>Computer Science &amp; Design</strong>{" "}
+          student at SVIT Vasad. I build web apps, test how they behave and
+          explore how networks work.
         </p>
         <div className="actions">
           <a className="primary" href="#work">
@@ -169,12 +234,49 @@ function Hero() {
   )
 }
 
+function Work() {
+  const [compact, setCompact] = useState(false)
+  return (
+    <section id="work" className="section wrap">
+      <div className="between section-title">
+        <h2>
+          Selected <em>projects</em>
+          <sup>{String(projects.length).padStart(2, "0")}</sup>
+        </h2>
+        <div className="switch" role="group" aria-label="Project layout">
+          {(["grid", "list"] as const).map((mode, i) => (
+            <button
+              key={mode}
+              aria-pressed={compact === Boolean(i)}
+              aria-label={mode === "grid" ? "Grid view" : "List view"}
+              title={mode === "grid" ? "Grid view" : "List view"}
+              onClick={() => setCompact(Boolean(i))}
+            >
+              <Icon name={mode} />
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className={compact ? "projects compact" : "projects"}>
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
+      <div className="all-work">
+        <Out href={github + "?tab=repositories"}>
+          All repositories on GitHub
+        </Out>
+      </div>
+    </section>
+  )
+}
+
 function About() {
   const skills = [
-    ["Programming", "Python, SQL, TypeScript, JavaScript, Java (basic)"],
-    ["Web & data", "Flask, REST APIs, React, PostgreSQL, SQLite, Firebase"],
-    ["Machine learning", "MediaPipe, scikit-learn, feature extraction"],
-    ["Testing & tools", "pytest, Postman, Git, Docker, Figma"],
+    ["Programming", "Python, Java, SQL, TypeScript"],
+    ["Web apps", "React, Flask, REST APIs, Firebase"],
+    ["Testing", "Playwright, Postman, API testing"],
+    ["Design & tools", "Figma, Git, GitHub"],
   ]
   return (
     <section className="section wrap about" id="about">
@@ -188,10 +290,10 @@ function About() {
           and my current CGPA is <strong>9.19/10</strong>.
         </p>
         <p>
-          One thing I learned building ISL Connect was how much the small
-          details matter. Even when the model got a sign right, the result could
-          flicker as the hand moved. I worked on keeping that prediction steady
-          so people could practise more easily.
+          In our ISL Connect project, I could hold my hand still and watch the
+          predicted letter change. Checking several frames helped steady the
+          result. I like that part of testing. A few minutes using an app can
+          reveal a problem I missed while building it.
         </p>
         <p>
           Outside class, I volunteered with NSS for three years, including two
@@ -199,7 +301,7 @@ function About() {
         </p>
       </div>
       <div id="skills">
-        <h3>What I work with</h3>
+        <h3>Tools I’ve used</h3>
         <dl>
           {skills.map(([title, tools]) => (
             <div key={title}>
@@ -253,6 +355,16 @@ function Design() {
         ref={dialog}
         aria-labelledby="design-title"
         className="gallery"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault()
+            setSlide(
+              (i) =>
+                (i + (e.key === "ArrowRight" ? 1 : -1) + images.length) %
+                images.length,
+            )
+          }
+        }}
         onClick={(e) => {
           if (e.target === dialog.current) dialog.current.close()
         }}
@@ -329,8 +441,9 @@ function Contact() {
           Get in <em>touch</em>
         </h2>
         <p>
-          I’m looking for an on-site internship in software development or QA for at least three months.
-          Vadodara is my first choice. I’m also open to Ahmedabad, Gandhinagar and Surat.
+          I’m looking for an on-site internship of at least three months in
+          software development, testing or networking. Vadodara is my first
+          choice. I’m also open to Ahmedabad, Gandhinagar and Surat.
         </p>
         <div className="mailrow">
           <a ref={address} href={"mailto:" + email}>
@@ -372,25 +485,9 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <section id="work" className="section wrap">
-          <div className="between section-title">
-            <h2>
-              Selected <em>projects</em>
-            </h2>
-            <Out href={github + "?tab=repositories"}>GitHub</Out>
-          </div>
-          <div className="projects">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-          <p className="network-project">
-            <a className="case-link" href="/projects/linkwatch">LinkWatch</a>
-            {" · "}A Python tool that measures DNS and HTTPS response times and flags connection failures.
-          </p>
-        </section>
-        <About />
+        <Work />
         <Design />
+        <About />
       </main>
       <Contact />
     </div>

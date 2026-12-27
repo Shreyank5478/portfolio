@@ -2,7 +2,7 @@
   "title": "Shreyank Parmar | Software Development & QA Portfolio",
   "description": "Shreyank Parmar, a Computer Science and Design student at SVIT Vasad in Gujarat, shares projects in Python, React, API testing and network monitoring.",
   "icons": { "icon": "/favicon.svg" },
-  "openGraph": { "image": "https://shreyank-parmar.vercel.app/social.jpg" },
+  "openGraph": { "image": "https://shreyank-parmar.vercel.app/portfolio-preview.jpg" },
   "robots": { "index": true },
   "accessibility": {
     "addBypassLinks": false,

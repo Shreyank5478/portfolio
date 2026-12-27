@@ -1,6 +1,7 @@
 import { useRef, useState } from "react"
 import type { Project } from "./projects"
 import Artwork from "./Artwork"
+import Sample from "./Sample"
 import { Icon, Out } from "./Icons"
 
 export default function ProjectCard({ project: p }: { project: Project }) {
@@ -12,33 +13,39 @@ export default function ProjectCard({ project: p }: { project: Project }) {
     dialog.current?.showModal()
     dialog.current?.scrollTo(0, 0)
   }
+  const path = "/projects/" + p.slug
+  const network = p.id === "linkwatch"
   const links = (
     <>
       <Out href={p.repo}>GitHub</Out>
-      <Out href={p.live}>Live app</Out>
+      <Out href={p.live}>{network ? "Demo GIF" : "Live app"}</Out>
     </>
   )
   return (
     <article id={p.id}>
       <button
-        className="cover"
+        className={"cover " + p.id}
         onClick={open}
         aria-label={"Explore " + p.title}
         aria-haspopup="dialog"
       >
         <Artwork id={p.id} />
-        <span>
+        <span className="label">{p.role}</span>
+        <span className="expand">
           <Icon name="out" />
         </span>
       </button>
       <div className="details">
-        <small>{p.role}</small>
-        <h3><a className="case-link" href={`/projects/${p.slug}`}>{p.title}</a></h3>
+        <h3>
+          <a href={path}>
+            {p.title} <Icon name="right" />
+          </a>
+        </h3>
         <p>{p.pitch}</p>
         <div className="stack">{p.tags.slice(0, 3).join("  ·  ")}</div>
         <div className="project-actions">
           <button onClick={open} aria-haspopup="dialog">
-            Inside project <Icon name="right" />
+            Walkthrough <Icon name="right" />
           </button>
           {links}
         </div>
@@ -62,13 +69,17 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             </button>
           </div>
           <div className="stack">{p.tags.join("  ·  ")}</div>
-          <img
-            className="screen"
-            loading="lazy"
-            src={"/previews/" + p.id + ".webp"}
-            alt={p.title + " application screenshot"}
-          />
-          <h4>How it works</h4>
+          {network ? (
+            <Sample step={step} />
+          ) : (
+            <img
+              className="screen"
+              loading="lazy"
+              src={"/previews/" + p.id + ".webp"}
+              alt={p.title + " application screenshot"}
+            />
+          )}
+          <h4>{network ? "Compare three outcomes" : "How it works"}</h4>
           <div className="steps" role="group" aria-label="Example walkthrough">
             {p.steps.map(([name], i) => (
               <button
@@ -84,16 +95,12 @@ export default function ProjectCard({ project: p }: { project: Project }) {
             <strong>{heading}</strong>
             <p>{description}</p>
           </div>
-          <h4>
-            {p.id === "isl"
-              ? "Keeping the prediction steady"
-              : p.id === "snippetvault"
-                ? "Making snippets survive a restart"
-                : "Why tickets appeared twice"}
-          </h4>
-          <p>{p.decision}</p>
-          <Out href={p.proof}>{p.evidence}</Out>
-          <div className="project-actions">{links}</div>
+          <div className="project-actions">
+            <a className="read" href={path}>
+              Full case study <Icon name="right" />
+            </a>
+            {links}
+          </div>
           <p className="note">{p.access}</p>
         </div>
       </dialog>
