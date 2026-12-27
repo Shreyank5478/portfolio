@@ -72,7 +72,7 @@ try {
     const image =
       base +
       (p.id === "linkwatch"
-        ? "/portfolio-preview.jpg"
+        ? "/portfolio-preview.jpg?v=2"
         : "/previews/" + p.id + ".webp")
     const data = {
       "@type": "TechArticle",

@@ -29,7 +29,7 @@ svg,img{display:block}
 .skip:focus{top:8px}
 .wrap{width:min(1176px,87%);margin:auto}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(15px);border-bottom:1px solid var(--rule)}
-.bar,.brand,nav,.resume,.primary,.actions,.available,figcaption,.between,.out,.project-actions,.project-actions button,.steps,.footlinks,.mailrow,.studies span,.footlinks a,.switch,.case a,.read{display:flex;align-items:center}
+.bar,.brand,nav,.resume,.primary,.actions,figcaption,.between,.out,.project-actions,.project-actions button,.steps,.footlinks,.mailrow,.studies span,.footlinks a,.switch,.case a,.read{display:flex;align-items:center}
 .bar{height:78px;gap:20px;font-size:15px;font-weight:550;position:relative}
 .brand{gap:10px;margin-right:auto;font-weight:760;font-size:19px;letter-spacing:-.85px}
 .brand img{transition:transform .45s}
@@ -41,13 +41,11 @@ header nav a{padding-block:10px}
 .menu{display:none}
 .theme{padding:10px}
 .hero{display:grid;grid-template-columns:61% 39%;align-items:center;min-height:clamp(494px,41vw,578px);padding-block:65px 70px}
-.available,figcaption,.case small,.label{font:500 12px/1.5 var(--mono);letter-spacing:.015em}
-.available{gap:12px;margin-left:5px}
-.available i{display:inline-block;background:#188153;box-shadow:0 0 0 4px #26936224;width:9px;height:9px;border-radius:50%}
+figcaption,.case small,.label{font:500 12px/1.5 var(--mono);letter-spacing:.015em}
 h1,h2,h3,h4{line-height:1.08;letter-spacing:-.055em;font-weight:650;text-wrap:balance}
 h1{font-size:clamp(54px,7.42vw,100px);margin:22px 0 30px -.05em;letter-spacing:-.072em;line-height:1}
 em{font:italic 400 1.12em/.94 'Instrument Serif',serif;letter-spacing:-.035em}
-.hero h1{white-space:nowrap}
+.hero h1{white-space:nowrap;margin-top:0}
 h1 em{position:relative;color:var(--accent);margin-left:.015em}
 h1 em svg{position:absolute;left:1%;width:102%;bottom:.055em;transform:rotate(-2deg)}
 .lead{font-size:clamp(17px,1.5vw,21px);letter-spacing:-.022em;line-height:1.55;max-width:27em;color:var(--muted);text-wrap:pretty}
@@ -206,9 +204,7 @@ header .wrap{position:static}
 .brand{font-size:16px;gap:7px}.brand img{width:25px;height:25px}.resume{padding:8px 13px;font-size:14px;gap:5px}.bar{gap:8px}
 .hero{grid-template-columns:61% 39%;padding:38px 0 42px;min-height:0}
 .intro{display:contents}
-.available{font-size:clamp(10px,2.4vw,12px);gap:8px;margin-left:3px;grid-column:1/-1}
-.available i{width:7px;height:7px;box-shadow:0 0 0 3px #26936224}
-.portrait{grid-area:2/2;width:87%;left:0}
+.portrait{grid-area:1/2;width:87%;left:0}
 figcaption{font-size:clamp(8px,1.96vw,12px);gap:3px;letter-spacing:-.035em}
 figcaption svg{width:1em;height:1em}
 .hero h1{font-size:min(11.9vw,78px);white-space:normal;line-height:.98;margin:22px 0 31px -.035em}
@@ -318,4 +314,4 @@ footer :focus-visible{outline-color:#ffdb65}
 #explore legend {font-size:17px}
 .recording strong {font-size:16px}
 }
-@media(max-width:355px){.bar .brand{white-space:nowrap}.bar .resume svg{display:none}.bar .resume{padding-inline:8px}.bar .brand img{width:22px;height:22px}.portrait figcaption{gap:2px;font-size:7.5px}.available{font-size:9px}}
+@media(max-width:355px){.bar .brand{white-space:nowrap}.bar .resume svg{display:none}.bar .resume{padding-inline:8px}.bar .brand img{width:22px;height:22px}.portrait figcaption{gap:2px;font-size:7.5px}}

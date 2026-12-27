@@ -191,10 +191,6 @@ function Hero() {
   return (
     <section className="hero wrap" aria-label="Introduction">
       <div className="intro">
-        <p className="available">
-          <i />
-          Seeking an on-site internship · 3+ months
-        </p>
         <h1>
           Shreyank{" "}
           <em>
@@ -212,9 +208,9 @@ function Hero() {
           </em>
         </h1>
         <p className="lead">
-          I’m a final-year <strong>Computer Science &amp; Design</strong>{" "}
-          student at SVIT Vasad (2027). I build web apps, test how they behave
-          and explore how networks work.
+          I build <strong>web apps</strong>, design interfaces and test how they
+          work. My projects range from a tool for practising Indian Sign
+          Language to a network monitor.
         </p>
         <div className="actions">
           <a className="primary" href="#work">
@@ -487,9 +483,8 @@ function Contact() {
           Get in <em>touch</em>
         </h2>
         <p>
-          I’m looking for an on-site internship of at least three months in
-          software development, testing or networking. Vadodara is my first
-          choice. I’m also open to Ahmedabad, Gandhinagar and Surat.
+          Have a question about a project, an idea to share or something we
+          could work on together? I’d love to hear from you.
         </p>
         <div className="mailrow">
           <a ref={address} href={"mailto:" + email}>
