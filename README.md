@@ -9,10 +9,10 @@ I’m a Computer Science and Design student at SVIT Vasad, graduating in 2027. M
 - [Smart Campus](https://shreyank-parmar.vercel.app/projects/smart-campus) — how I traced a duplicate ticket to two updates to the same list.
 - [LinkWatch](https://shreyank-parmar.vercel.app/projects/linkwatch) — how I monitor network availability with Python.
 
-The first three walkthroughs each include a screenshot, a link to the relevant code or test and a live demo. You can read the walkthroughs without signing in.
+Each case study includes a recording, links to the source and a local test report. Watch the demos without signing in. [Compare six simulated network checks](https://shreyank-parmar.vercel.app/projects/linkwatch#explore) or [explore the three design studies](https://shreyank-parmar.vercel.app/#design).
 
 ## Development
 
-The site uses React, TypeScript and Vite. Run `pnpm install` and `pnpm dev` to start it locally. Use `pnpm build` to generate the static site in `dist`. The build generates HTML for the homepage and four case studies, along with [sitemap.xml](https://shreyank-parmar.vercel.app/sitemap.xml) and robots.txt.
+The site uses React, TypeScript and Vite. Run `npm ci` and `npm run dev` to start it locally. Use `npm run build` to generate the static site in `dist`. The build generates HTML for the homepage and four case studies, along with [sitemap.xml](https://shreyank-parmar.vercel.app/sitemap.xml) and robots.txt.
 
-Project content lives in `src/projects.ts`, illustrations in `src/Artwork.tsx` and screenshots in `public/previews`. The public résumé is a separate copy prepared for the website.
+Project content lives in `src/projects.ts`, illustrations in `src/Artwork.tsx` and recordings in `public/demos`. The public résumé is a separate copy prepared for the website.

@@ -88,7 +88,8 @@ export const projects = [
     proof: vault + "/blob/main/tests/test_app.py#L137-L155",
     repo: vault,
     live: "https://developer-snippet-vault.onrender.com/app",
-    access: "The demo may take a minute to start. It uses an API key.",
+    access:
+      "The recording needs no sign-in. The live app may take a minute to start and uses an API key.",
   },
   {
     id: "campusserve" as const,

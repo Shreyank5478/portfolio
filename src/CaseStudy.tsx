@@ -25,6 +25,9 @@ export default function CaseStudy({ project: p }: { project: Project }) {
         <p>{p.pitch}</p>
         <div className="stack">{p.tags.join(" · ")}</div>
         <nav aria-label="Project links">
+          <a className="out" href="#recording">
+            Watch demo <Icon name="down" />
+          </a>
           {network ? (
             <a className="out" href="#explore">
               Try six checks <Icon name="down" />

@@ -140,19 +140,19 @@ function VaultQA({ project: p }: Props) {
         Read the six Playwright tests
       </Out>
       <details className="extra">
-        <summary>QA note · Conflicting test counts</summary>
+        <summary>Can another account overwrite a snippet?</summary>
         <p>
-          My old portfolio illustration said 22 tests. The description beside it
-          said 25. Comparing both with the test run showed why a single number
-          was confusing.
+          I saved a snippet as one user, then tried to replace it using a second
+          account’s key. The API returned 404. That tells me the second account
+          couldn’t find the snippet, but I still needed to check the stored
+          code.
         </p>
         <p>
-          I updated the illustration to show the full run and split the text
-          into 25 API and command-line tests plus six browser tests. The report
-          below lists all 31.
+          I fetched the list again as the owner and compared it with the
+          original record. The ID, title, category and code all matched.
         </p>
-        <Out href="https://github.com/Shreyank5478/portfolio/commit/55ac98123cc87d93a9e2a650f94b7771c03024a3">
-          Portfolio correction
+        <Out href={p.repo + "/blob/main/tests/test_app.py#L262-L274"}>
+          Read the update test
         </Out>
       </details>
       <h2>Try the API locally</h2>
