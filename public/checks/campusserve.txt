@@ -1,0 +1,50 @@
+Smart Campus | 27 December 2026
+React component test with mocked Firebase callbacks
+npx vitest run src/App.test.tsx
+
+Before the fix (parent of 2b7086f)
+The earlier screen required an initial empty snapshot in place of the landing screen click. Same student, submission and assertion.
+
+AssertionError: expected [ { studentId: 's1', …(6) }, …(1) ] to deeply equal [ ObjectContaining {"id": "one"} ]
+
+- Expected
++ Received
+
+  [
+-   ObjectContaining {
++   {
++     "dateSubmitted": "2026-12-27",
++     "description": "Broken projector",
++     "id": "REQ003",
++     "status": "Pending",
++     "statusUpdates": [
++       {
++         "note": "Request submitted",
++         "status": "Pending",
++         "timestamp": "12/27/2026, 2:27:43 AM",
++       },
++     ],
++     "studentId": "s1",
++     "ticketNumber": "REQ003",
++   },
++   {
++     "assignedTo": undefined,
++     "category": "",
++     "dateSubmitted": "",
++     "description": "Broken projector",
+      "id": "one",
++     "imageUrl": undefined,
++     "location": "",
++     "status": "Pending",
++     "statusUpdates": [],
++     "studentId": "s1",
++     "studentName": "",
++     "ticketNumber": "REQ-ONE",
+    },
+  ]
+
+After the fix (458fe9b)
+✓ src/App.test.tsx (1 test) 19ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)

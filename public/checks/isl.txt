@@ -1,0 +1,43 @@
+ISL Connect | 27 December 2026
+Challenge Mode | 35 selections checked in one Playwright browser run
+Local PracticePage component in Chromium with camera off. Authentication, streak, prediction and service hooks were stubbed.
+This is a UI check only. It does not measure recognition accuracy.
+
+For each control, click it and check its pressed state, a single selection, the target heading and Previous / Next button boundaries.
+
+Result Key Target heading
+PASS   A   Letter A
+PASS   B   Letter B
+PASS   C   Letter C
+PASS   D   Letter D
+PASS   E   Letter E
+PASS   F   Letter F
+PASS   G   Letter G
+PASS   H   Letter H
+PASS   I   Letter I
+PASS   J   Letter J
+PASS   K   Letter K
+PASS   L   Letter L
+PASS   M   Letter M
+PASS   N   Letter N
+PASS   O   Letter O
+PASS   P   Letter P
+PASS   Q   Letter Q
+PASS   R   Letter R
+PASS   S   Letter S
+PASS   T   Letter T
+PASS   U   Letter U
+PASS   V   Letter V
+PASS   W   Letter W
+PASS   X   Letter X
+PASS   Y   Letter Y
+PASS   Z   Letter Z
+PASS   1   Number 1
+PASS   2   Number 2
+PASS   3   Number 3
+PASS   4   Number 4
+PASS   5   Number 5
+PASS   6   Number 6
+PASS   7   Number 7
+PASS   8   Number 8
+PASS   9   Number 9

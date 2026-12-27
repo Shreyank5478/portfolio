@@ -16,18 +16,24 @@ const nav = [
 const studies = [
   {
     id: "egypt-1",
+    decision:
+      "On the cover, the photograph carries the title. The binding, chapter number and margins stay in place as the subject changes.",
     title: "Explore Ancient Egypt",
     note: "A nine-chapter editorial prototype. I used the same notebook grid across each spread to make the changes in topic easy to follow.",
     url: "https://www.figma.com/proto/LvHg6ubcVzGz0yJJCe5Bbu/Untitled?node-id=0-1&t=RhsqVmO5RPFSkChl-1",
   },
   {
     id: "bharat",
+    decision:
+      "Someone new to an instrument might recognise its sound before its name. That’s why the listening option sits beside the catalogue, with the photo showing how the instrument is played.",
     title: "Bharat Bazaar",
     note: "A storefront for Indian instruments and crafts, with browsing and rentals. I prototyped this concept with Figma Make and AI.",
     url: "https://floret-black-07358215.figma.site/",
   },
   {
     id: "nexus",
+    decision:
+      "The featured game gets one clear purchase button. Price, reviews and the trailer sit together so a player can compare them without leaving the page.",
     title: "Nexus",
     note: "A game store concept with a featured release and filters for browsing 80 titles. I explored the layout with Figma Make and AI.",
     url: "https://revise-fast-72772946.figma.site/",
@@ -187,7 +193,7 @@ function Hero() {
       <div className="intro">
         <p className="available">
           <i />
-          Open to on-site internships
+          Seeking an on-site internship · 3+ months
         </p>
         <h1>
           Shreyank{" "}
@@ -207,8 +213,8 @@ function Hero() {
         </h1>
         <p className="lead">
           I’m a final-year <strong>Computer Science &amp; Design</strong>{" "}
-          student at SVIT Vasad. I build web apps, test how they behave and
-          explore how networks work.
+          student at SVIT Vasad (2027). I build web apps, test how they behave
+          and explore how networks work.
         </p>
         <div className="actions">
           <a className="primary" href="#work">
@@ -296,6 +302,12 @@ function About() {
           reveal a problem I missed while building it.
         </p>
         <p>
+          Computer Networks was one of my favourite subjects. I built LinkWatch
+          to see what actually happens when a site won’t load. I’m learning to
+          read DNS and HTTPS timings and write better browser tests with
+          Playwright. I also use AI tools to help with code and debugging.
+        </p>
+        <p>
           Outside class, I volunteered with NSS for three years, including two
           years helping children at Divyang Khel Mahakumbh in Vadodara.
         </p>
@@ -311,10 +323,17 @@ function About() {
           ))}
         </dl>
         <h3>Certifications</h3>
-        <p>
-          SAP Certified Back-End Developer in ABAP Cloud and SAP Cloud
-          Application Programming Model.
-        </p>
+        <div className="badges">
+          <Out href="https://www.credly.com/badges/d1f1bf8c-0609-438a-bbc5-7a157e3f856f/public_url">
+            SAP · ABAP Cloud Back-End Developer
+          </Out>
+          <Out href="https://www.credly.com/badges/d6080ae9-cae2-4473-b59c-5f2bb357585e">
+            SAP · Cloud Application Programming Model
+          </Out>
+          <Out href="https://www.credly.com/badges/e87dcdf5-0d90-4405-80d1-25f059d56643/linked_in_profile">
+            IBM · Software Engineering Essentials
+          </Out>
+        </div>
       </div>
     </section>
   )
@@ -324,7 +343,9 @@ function Design() {
   const dialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState(0)
   const [slide, setSlide] = useState(0)
+  const [wire, setWire] = useState(false)
   const study = studies[selected]
+  const wireUrl = "/wireframes/" + study.id + ".svg"
   const images =
     selected === 0 ? ["egypt-1", "egypt-5", "egypt-7", "egypt-9"] : [study.id]
   return (
@@ -339,6 +360,7 @@ function Design() {
             aria-haspopup="dialog"
             onClick={() => {
               setSelected(i)
+              setWire(false)
               setSlide(0)
               dialog.current?.showModal()
             }}
@@ -356,6 +378,7 @@ function Design() {
         aria-labelledby="design-title"
         className="gallery"
         onKeyDown={(e) => {
+          if (wire) return
           if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault()
             setSlide(
@@ -380,12 +403,24 @@ function Design() {
               <Icon name="close" />
             </button>
           </div>
+          <div className="steps" role="group" aria-label="Design comparison">
+            <button aria-pressed={!wire} onClick={() => setWire(false)}>
+              Design
+            </button>
+            <button aria-pressed={wire} onClick={() => setWire(true)}>
+              {selected === 0 ? "Cover wireframe" : "Wireframe"}
+            </button>
+          </div>
           <img
             className="frame"
-            alt={study.title + " preview " + (slide + 1)}
-            src={"/previews/" + images[slide] + ".webp"}
+            alt={
+              wire
+                ? study.title + " layout wireframe"
+                : study.title + " preview " + (slide + 1)
+            }
+            src={wire ? wireUrl : "/previews/" + images[slide] + ".webp"}
           />
-          {images.length > 1 && (
+          {!wire && images.length > 1 && (
             <div className="steps">
               {["Cover", "Politics", "Innovation", "Medicine"].map(
                 (text, i) => (
@@ -400,7 +435,18 @@ function Design() {
               )}
             </div>
           )}
-          <p>{study.note}</p>
+          <p>{wire ? study.decision : study.note}</p>
+          {wire && (
+            <>
+              <p className="note">
+                Reconstructed from the finished design. The SVG can be imported
+                into Figma.
+              </p>
+              <a className="out wirelink" href={wireUrl} download>
+                Download SVG <Icon name="down" />
+              </a>
+            </>
+          )}
           <Out href={study.url}>Open prototype</Out>
         </div>
       </dialog>

@@ -5,7 +5,7 @@ const campus = github + "/Smart-Campus-Service-Management"
 
 export const projects = [
   {
-    id: "isl",
+    id: "isl" as const,
     slug: "isl-connect",
     title: "ISL Connect",
     role: "Machine learning",
@@ -13,7 +13,7 @@ export const projects = [
     pitch:
       "Practise Indian Sign Language letters and numbers with a webcam. I worked on our team’s recognition model, Flask API and challenge mode.",
     decision:
-      "The prediction could change while someone held a sign. I used the top two scores to flag uncertain results and smoothed predictions across frames. The reference chart sits beside the camera so learners can adjust their hand without switching screens.",
+      "The prediction could change while someone held a sign. Our team used the top two scores to flag uncertain results and smoothed predictions across frames. The reference chart sits beside the camera so learners can adjust their hand without switching screens.",
     tags: [
       "Python",
       "MediaPipe",
@@ -47,7 +47,7 @@ export const projects = [
     access: "Practice requires sign-in and camera access.",
   },
   {
-    id: "snippetvault",
+    id: "snippetvault" as const,
     slug: "developer-snippet-vault",
     title: "Developer Snippet Vault",
     role: "Backend & testing",
@@ -55,7 +55,7 @@ export const projects = [
     pitch:
       "Save code in the browser and retrieve it from the terminal. The app has 25 API and CLI tests plus six Playwright browser tests.",
     decision:
-      "The first version lost snippets on restart. I replaced in-memory storage with SQLite locally and PostgreSQL on Neon for deployment. Alembic manages schema changes.",
+      "My first version kept snippets in memory. Restarting the app cleared them. I replaced in-memory storage with SQLite locally and PostgreSQL on Neon for deployment. Alembic manages schema changes.",
     tags: [
       "Python",
       "Flask",
@@ -91,15 +91,15 @@ export const projects = [
     access: "The demo may take a minute to start. It uses an API key.",
   },
   {
-    id: "campusserve",
+    id: "campusserve" as const,
     slug: "smart-campus",
     title: "Smart Campus",
     role: "Web development",
     problem: "Why tickets appeared twice",
     pitch:
-      "Report a campus repair and track it from assignment to resolution. I built separate views for students, administrators and technicians.",
+      "I built a campus repair tracker for students and staff. When one repair appeared twice, I traced it to two updates to the same list.",
     decision:
-      "New requests briefly appeared twice. React added the ticket manually and the Firestore listener added it again. I removed the manual update so one listener controls the list.",
+      "New requests briefly appeared twice. The form callback and the Firestore listener both updated the same list. I removed the extra update from the form callback.",
     tags: ["React", "TypeScript", "Firebase", "Firestore"],
     steps: [
       [
@@ -125,7 +125,7 @@ export const projects = [
     access: "The dashboards require sign-in.",
   },
   {
-    id: "linkwatch",
+    id: "linkwatch" as const,
     slug: "linkwatch",
     title: "LinkWatch",
     role: "Networking",
@@ -134,7 +134,7 @@ export const projects = [
     tags: ["Python", "DNS", "HTTPS", "unittest"],
     problem: "When a page won’t open",
     decision:
-      "A failed DNS lookup stops a check before the request starts. An HTTP 503 means a server responded. I kept the two timings separate so I could tell these failures apart. A slow response from one site alone can’t tell me how fast the whole network is.",
+      "A failed DNS lookup stops a check before the request starts. An HTTP 503 means a server responded. I kept the two timings separate so I could tell these failures apart. One slow site can’t tell me how fast the whole network is.",
     steps: [
       [
         "Success",

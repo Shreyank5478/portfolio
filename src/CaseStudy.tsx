@@ -1,6 +1,7 @@
 import { projects, type Project } from "./projects"
 import { Icon, Out } from "./Icons"
-import Sample from "./Sample"
+import { Explorer } from "./Sample"
+import { Contribution, Evidence, Recording } from "./Evidence"
 
 export const cases = projects
 export default function CaseStudy({ project: p }: { project: Project }) {
@@ -24,52 +25,42 @@ export default function CaseStudy({ project: p }: { project: Project }) {
         <p>{p.pitch}</p>
         <div className="stack">{p.tags.join(" · ")}</div>
         <nav aria-label="Project links">
-          <Out href={p.live}>{network ? "Watch demo" : "Open app"}</Out>
+          {network ? (
+            <a className="out" href="#explore">
+              Try six checks <Icon name="down" />
+            </a>
+          ) : (
+            <Out href={p.live}>Open app</Out>
+          )}
           <Out href={p.repo}>Source code</Out>
+          <a className="out" href="#results">
+            Test results <Icon name="down" />
+          </a>
         </nav>
         <p className="note">{p.access}</p>
       </div>
-      {network ? (
-        <Sample step={2} />
-      ) : (
-        <div className={"case-image " + p.id}>
-          <img
-            src={`/previews/${p.id}.webp`}
-            alt={p.title + " application interface"}
-          />
-        </div>
-      )}
+      {network && <Explorer />}
+      <Recording project={p} />
       <div className="story">
+        <Contribution project={p} />
         <h2>{p.problem}</h2>
         <p>{p.decision}</p>
         <Out href={p.proof}>{p.evidence}</Out>
-        {p.qa && (
-          <>
-            <p>
-              I used Playwright to check what happens when a user cancels an
-              edit, switches accounts or reloads after deleting a snippet. Each
-              test starts with a fresh browser session and a temporary database.
-            </p>
-            <Out href={p.qa}>Six Playwright scenarios</Out>
-          </>
-        )}
-        {network && (
-          <p>
-            Run <code>python live.py --demo</code> for the simulated dashboard.
-            Run <code>python live.py</code> to check example.com locally, then
-            export the samples before stopping with Ctrl+C.
-          </p>
-        )}
-        <h2>{network ? "Reading the results" : "How it works"}</h2>
-        {p.steps.map(([key, title, detail], i) => (
-          <section key={key}>
-            <small>0{i + 1}</small>
-            <div>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </div>
-          </section>
-        ))}
+        <Evidence project={p} />
+        <details className="extra">
+          <summary>
+            {network ? "Three outcomes explained" : "Step-by-step walkthrough"}
+          </summary>
+          {p.steps.map(([key, title, detail], i) => (
+            <section key={key}>
+              <small>0{i + 1}</small>
+              <div>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </div>
+            </section>
+          ))}
+        </details>
       </div>
       <div className="more">
         <h3>

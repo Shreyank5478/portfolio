@@ -1,0 +1,20 @@
+LinkWatch | 27 December 2026
+Local run with simulated checks and loopback HTTP tests
+python -m unittest -v
+
+test_bad_certificate (test_linkwatch.Checks.test_bad_certificate) ... ok
+test_dns_failure (test_linkwatch.Checks.test_dns_failure) ... ok
+test_empty_report_is_rejected (test_linkwatch.Checks.test_empty_report_is_rejected) ... ok
+test_percentile_excludes_http_errors (test_linkwatch.Checks.test_percentile_excludes_http_errors) ... ok
+test_service_unavailable (test_linkwatch.Checks.test_service_unavailable) ... ok
+test_success (test_linkwatch.Checks.test_success) ... ok
+test_timeout (test_linkwatch.Checks.test_timeout) ... ok
+test_csv_labels_simulation (test_live.LiveTests.test_csv_labels_simulation) ... ok
+test_live_collector (test_live.LiveTests.test_live_collector) ... ok
+test_reject_unknown_host_and_path (test_live.LiveTests.test_reject_unknown_host_and_path) ... ok
+test_rolling_window (test_live.LiveTests.test_rolling_window) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.023s
+
+OK

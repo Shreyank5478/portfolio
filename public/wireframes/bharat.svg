@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600">
+<rect x="1" y="1" width="1078" height="598" rx="3" fill="#fff" stroke="#94a1b3" stroke-width="1.5"/>
+<rect x="1" y="1" width="1078" height="50" rx="2" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="30" y="34" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#26354b">Festival offer</text>
+<text x="832" y="34" font-family="Arial, sans-serif" font-size="19" font-weight="500" fill="#26354b">Browse collection  →</text>
+<text x="30" y="98" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#26354b">Bharat Bazaar</text>
+<text x="246" y="97" font-family="Arial, sans-serif" font-size="19" font-weight="500" fill="#26354b">Home      Collections      Rentals      Regions</text>
+<rect x="670" y="68" width="227" height="44" rx="10" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="686" y="97" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#26354b">Search</text>
+<text x="941" y="97" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#26354b">Sign in</text>
+<rect x="554" y="173" width="492" height="373" rx="10" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<path d="M562 181 L1038 538" fill="none" stroke="#a8b4c5" stroke-width="2"/>
+<path d="M1038 181 L562 538" fill="none" stroke="#a8b4c5" stroke-width="2"/>
+<rect x="534" y="207" width="194" height="60" rx="11" fill="#fff" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="552" y="244" font-family="Arial, sans-serif" font-size="19" font-weight="500" fill="#26354b">Cultural roots</text>
+<rect x="866" y="461" width="194" height="60" rx="11" fill="#fff" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="884" y="498" font-family="Arial, sans-serif" font-size="19" font-weight="500" fill="#26354b">Authentic craft</text>
+<text x="40" y="218" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#26354b">INDIAN CRAFTS</text>
+<text x="40" y="284" font-family="Arial, sans-serif" font-size="47" font-weight="700" fill="#26354b">Preserving India’s</text>
+<text x="40" y="339" font-family="Arial, sans-serif" font-size="47" font-weight="700" fill="#26354b">Musical Heritage</text>
+<rect x="40" y="369" width="400" height="7" rx="3" fill="#c6cfdc" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="387" width="400" height="7" rx="3" fill="#c6cfdc" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="405" width="252.0" height="7" rx="3" fill="#c6cfdc" stroke="none" stroke-width="1.5"/>
+<rect x="40" y="457" width="224" height="50" rx="8" fill="#26354b" stroke="#26354b" stroke-width="1.5"/>
+<text x="58" y="489" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="white">Explore instruments</text>
+<rect x="279" y="457" width="182" height="50" rx="8" fill="#fff" stroke="#26354b" stroke-width="1.5"/>
+<text x="297" y="489" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#26354b">Listen to demos</text>
+<text x="40" y="552" font-family="Arial, sans-serif" font-size="16" font-weight="500" fill="#26354b">Customer reviews</text>
+</svg>

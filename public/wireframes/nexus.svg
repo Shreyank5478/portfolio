@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" width="1080" height="600">
+<rect x="1" y="1" width="1078" height="598" rx="3" fill="#fff" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="30" y="49" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#26354b">NEXUS</text>
+<text x="169" y="47" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#26354b">Store      Browse      Community      News</text>
+<rect x="568" y="15" width="301" height="48" rx="10" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="588" y="47" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#26354b">Search games</text>
+<text x="962" y="47" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#26354b">Sign in</text>
+<rect x="494" y="86" width="553" height="478" rx="10" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<path d="M502 94 L1039 556" fill="none" stroke="#a8b4c5" stroke-width="2"/>
+<path d="M1039 94 L502 556" fill="none" stroke="#a8b4c5" stroke-width="2"/>
+<text x="54" y="142" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#26354b">FEATURED RELEASE</text>
+<text x="54" y="226" font-family="Arial, sans-serif" font-size="74" font-weight="700" fill="#26354b">Game title</text>
+<text x="54" y="287" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#26354b">Subtitle</text>
+<rect x="54" y="315" width="96" height="35" rx="17" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="72" y="338" font-family="Arial, sans-serif" font-size="16" font-weight="500" fill="#26354b">Genre</text>
+<rect x="163" y="315" width="96" height="35" rx="17" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="181" y="338" font-family="Arial, sans-serif" font-size="16" font-weight="500" fill="#26354b">Type</text>
+<rect x="272" y="315" width="96" height="35" rx="17" fill="#eef1f5" stroke="#94a1b3" stroke-width="1.5"/>
+<text x="290" y="338" font-family="Arial, sans-serif" font-size="16" font-weight="500" fill="#26354b">Mode</text>
+<text x="54" y="388" font-family="Arial, sans-serif" font-size="17" font-weight="500" fill="#26354b">Rating    /    Review count</text>
+<rect x="54" y="409" width="359" height="7" rx="3" fill="#c6cfdc" stroke="none" stroke-width="1.5"/>
+<rect x="54" y="427" width="226.17" height="7" rx="3" fill="#c6cfdc" stroke="none" stroke-width="1.5"/>
+<text x="54" y="485" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#26354b">Price</text>
+<rect x="54" y="510" width="144" height="50" rx="8" fill="#26354b" stroke="#26354b" stroke-width="1.5"/>
+<text x="72" y="542" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="white">Add to cart</text>
+<rect x="212" y="510" width="127" height="50" rx="8" fill="#fff" stroke="#26354b" stroke-width="1.5"/>
+<text x="230" y="542" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#26354b">Wishlist</text>
+<text x="370" y="542" font-family="Arial, sans-serif" font-size="18" font-weight="500" fill="#26354b">Trailer</text>
+</svg>

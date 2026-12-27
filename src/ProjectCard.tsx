@@ -18,7 +18,13 @@ export default function ProjectCard({ project: p }: { project: Project }) {
   const links = (
     <>
       <Out href={p.repo}>GitHub</Out>
-      <Out href={p.live}>{network ? "Demo GIF" : "Live app"}</Out>
+      {network ? (
+        <a className="out" href={path + "#explore"}>
+          Try it <Icon name="right" />
+        </a>
+      ) : (
+        <Out href={p.live}>Live app</Out>
+      )}
     </>
   )
   return (
@@ -47,7 +53,10 @@ export default function ProjectCard({ project: p }: { project: Project }) {
           <button onClick={open} aria-haspopup="dialog">
             Walkthrough <Icon name="right" />
           </button>
-          {links}
+          <a className="read" href={path}>
+            Case study <Icon name="right" />
+          </a>
+          <Out href={p.repo}>GitHub</Out>
         </div>
       </div>
       <dialog
@@ -79,6 +88,13 @@ export default function ProjectCard({ project: p }: { project: Project }) {
               alt={p.title + " application screenshot"}
             />
           )}
+          <a
+            href={path + (network ? "#explore" : "#recording")}
+            className="read jump"
+          >
+            {network ? "Try all six checks" : "Watch the demo"}{" "}
+            <Icon name="right" />
+          </a>
           <h4>{network ? "Compare three outcomes" : "How it works"}</h4>
           <div className="steps" role="group" aria-label="Example walkthrough">
             {p.steps.map(([name], i) => (
